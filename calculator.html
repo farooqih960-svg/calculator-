@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<title>ماشین حساب حرفه‌ای من</title>
+<style>
+:root{--acc:#f39c12;--bg:#120d0a;--pnl:rgba(20,16,13,.88);--btn:rgba(45,35,28,.92);--txt:#fff;--sc:1}
+body.lt{--bg:#f3f4f6;--pnl:rgba(255,255,255,.92);--btn:rgba(235,238,242,.95);--txt:#111}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{background-color:var(--bg);background-position:center;background-size:cover;background-repeat:no-repeat;color:var(--txt);display:flex;justify-content:center;align-items:center}
+.app{width:100%;height:100%;max-width:500px;display:flex;flex-direction:column;background:rgba(0,0,0,.15);transform:scale(var(--sc));transform-origin:center}
+body.lt .app{background:rgba(255,255,255,.12)}
+.nav{display:flex;gap:4px;padding:8px 6px;background:rgba(0,0,0,.4)}
+.nb{flex:1;background:rgba(0,0,0,.7);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:7px 2px;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nb.on{background:var(--acc);color:#000;font-weight:bold;border-color:var(--acc)}
+.sec{display:none;flex:1;flex-direction:column;overflow-y:auto}
+.sec.on{display:flex}
+.scr{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:12px}
+.srow{display:flex;gap:8px;justify-content:flex-end}
+.sb{background:rgba(0,0,0,.65);color:var(--acc);border:1px solid var(--acc);border-radius:10px;padding:6px 12px;font-size:13px;cursor:pointer}
+.dw{text-align:left;direction:ltr;margin-top:auto;background:transparent;padding:8px 12px;border-radius:12px}
+.hst{font-size:15px;color:var(--acc);min-height:20px}
+.num{font-size:46px;font-weight:bold;color:#fff;overflow-x:auto;white-space:nowrap}
+.pad{direction:ltr;background:var(--pnl);border-top:2px solid var(--acc);border-radius:22px 22px 0 0;padding:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pad.rtl-pad{direction:rtl}
+.kb{height:56px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:var(--btn);color:var(--txt);font-size:21px;font-weight:bold;cursor:pointer}
+.kb:active{transform:scale(.94)}.op{color:var(--acc)}.cl{background:#8b1e1e;color:#fff}.eq{background:var(--acc);color:#000;grid-row:span 2;height:auto}
+.bx{background:var(--pnl);margin:10px;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.12)}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.55);color:#fff;font-size:14px;margin-top:6px}
+body.lt input,body.lt select,body.lt textarea{background:#fff;color:#111;border-color:#ccc}
+.ab{background:var(--acc);color:#000;border:none;border-radius:10px;padding:10px 14px;font-weight:bold;cursor:pointer}
+.rw{display:flex;gap:8px;align-items:center;margin-top:8px}
+.ni{background:var(--btn);padding:10px;border-radius:10px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.cal-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid rgba(128,128,128,.3);gap:8px}
+.cal-src{width:auto;margin:0;font-weight:bold;border:none;background:transparent;color:var(--acc);font-size:15px}
+.wheel-wrap{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;margin:14px 0;text-align:center}
+.wheel-col{background:var(--btn);border-radius:12px;padding:6px 4px;border:1px solid rgba(128,128,128,.25)}
+.wheel-lbl{font-size:11px;opacity:.75;margin-bottom:4px}
+.wheel-sel{margin:0;text-align:center;font-weight:bold;font-size:15px;padding:8px 2px;background:transparent;border:none;color:var(--txt)}
+.c-card{background:var(--btn);border-radius:12px;margin-top:10px;overflow:hidden;border:1px solid rgba(128,128,128,.25)}
+.c-head{padding:13px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:bold;font-size:14px}
+.c-head span.arr{transition:.25s;font-size:12px;color:var(--acc)}
+.c-card.open .c-head span.arr{transform:rotate(180deg)}
+.c-body{display:none;padding:0 14px 12px;border-top:1px solid rgba(128,128,128,.2);font-size:13px}
+.c-card.open .c-body{display:block}
+.c-row{padding:8px 0;border-bottom:1px dashed rgba(128,128,128,.2);display:flex;justify-content:space-between}
+.c-row:last-child{border-bottom:none}
+.sw-grid{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sw{width:32px;height:32px;border-radius:50%;border:2px solid #fff;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app" id="appBox">
+  <div class="nav">
+    <button class="nb on" onclick="go('c',this)">🧮<span>حساب</span></button>
+    <button class="nb" onclick="go('m',this)">💱<span>ارز</span></button>
+    <button class="nb" onclick="go('n',this)">📝<span>یادداشت</span></button>
+    <button class="nb" onclick="document.getElementById('bgI').click()">🖼️<span>عکس</span></button>
+    <button class="nb" onclick="go('g',this)">📅<span>جنتری</span></button>
+    <button class="nb" onclick="go('s',this)">⚙️<span>تنظیم</span></button>
+  </div>
+  <input type="file" id="bgI" accept="image/*" style="display:none" onchange="sImg(event)">
+  <div id="c" class="sec on">
+    <div class="scr"><div class="srow"><button class="sb" onclick="sq()">√x</button><button class="sb" onclick="op('**')">xʸ</button></div><div class="dw"><div class="hst" id="h"></div><div class="num" id="d">0</div></div></div>
+    <div class="pad" id="numPad">
+      <button class="kb cl" onclick="cl()">C</button><button class="kb op" onclick="op('/')">÷</button><button class="kb op" onclick="op('*')">×</button><button class="kb op" onclick="bk()">⌫</button>
+      <button class="kb" onclick="nm('7')">7</button><button class="kb" onclick="nm('8')">8</button><button class="kb" onclick="nm('9')">9</button><button class="kb op" onclick="op('-')">-</button>
+      <button class="kb" onclick="nm('4')">4</button><button class="kb" onclick="nm('5')">5</button><button class="kb" onclick="nm('6')">6</button><button class="kb op" onclick="op('+')">+</button>
+      <button class="kb" onclick="nm('1')">1</button><button class="kb" onclick="nm('2')">2</button><button class="kb" onclick="nm('3')">3</button><button class="kb eq" onclick="eq()">=</button>
+      <button class="kb op" onclick="op('%')">%</button><button class="kb" onclick="nm('0')">0</button><button class="kb" onclick="nm('.')">.</button>
+    </div>
+  </div>
+  <div id="m" class="sec"><div class="bx">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span id="curTitle" style="font-size:13px;opacity:.85">تبدیل ارز</span><button class="ab" style="padding:5px 10px;font-size:12px" onclick="tgCurLang()">English / فارسی</button></div>
+    <div id="st" style="text-align:center;font-size:19px;font-weight:bold;color:var(--acc);margin-bottom:8px">70.50</div>
+    <input type="number" id="am" value="1" oninput="cv()">
+    <div class="rw"><select id="fr" onchange="cv()"></select><button class="ab" onclick="sw()">⇄</button><select id="to" onchange="cv()"></select></div>
+    <div id="rtSub" style="margin-top:14px;font-size:12px;opacity:.8">نرخ هر ۱ واحد به افغانی:</div>
+    <div id="rtList" class="rw" style="flex-wrap:wrap"></div>
+    <button class="ab" style="width:100%;margin-top:10px" onclick="svR()" id="svCurBtn">ذخیره نرخ‌ها</button>
+  </div></div>
+  <div id="n" class="sec"><div class="bx">
+    <textarea id="nt" rows="3" placeholder="یادداشت جدید بنویسید..."></textarea>
+    <button class="ab" style="width:100%;margin-top:8px" onclick="adN()">افزودن یادداشت</button>
+    <div id="nl" style="margin-top:10px"></div>
+  </div></div>
+  <div id="g" class="sec"><div class="bx">
+    <div class="cal-top"><select id="cType" class="cal-src" onchange="initWheels()"><option value="sh">تبدیل از شمسی ▾</option><option value="qm">تبدیل از قمری ▾</option><option value="ml">تبدیل از میلادی ▾</option></select><button class="ab" style="padding:6px 12px;font-size:12px" onclick="setToday()">امروز</button></div>
+    <div class="wheel-wrap">
+      <div class="wheel-col"><div class="wheel-lbl">روز</div><select id="wDay" class="wheel-sel" onchange="onWheelChange()"></select></div>
+      <div class="wheel-col"><div class="wheel-lbl">ماه</div><select id="wMon" class="wheel-sel" onchange="onWheelChange()"></select></div>
+      <div class="wheel-col"><div class="wheel-lbl">سال</div><select id="wYer" class="wheel-sel" onchange="onWheelChange()"></select></div>
+    </div>
+    <div class="c-card open" onclick="this.classList.toggle('open')"><div class="c-head"><span>تاریخ شمسی : <b id="shNum" style="color:var(--acc)"></b></span><span class="arr">▼</span></div><div class="c-body" onclick="event.stopPropagation()"><div class="c-row"><span>حروفی:</span><b id="shTxt"></b></div><div class="c-row"><span>عددی:</span><b id="shNum2"></b></div><div class="c-row"><span>سن / فاصله:</span><b id="shAge"></b></div></div></div>
+    <div class="c-card" onclick="this.classList.toggle('open')"><div class="c-head"><span>تاریخ قمری : <b id="qmNum" style="color:var(--acc)"></b></span><span class="arr">▼</span></div><div class="c-body" onclick="event.stopPropagation()"><div class="c-row"><span>حروفی:</span><b id="qmTxt"></b></div><div class="c-row"><span>عددی:</span><b id="qmNum2"></b></div><div class="c-row"><span>سن / فاصله:</span><b id="qmAge"></b></div></div></div>
+    <div class="c-card" onclick="this.classList.toggle('open')"><div class="c-head"><span>تاریخ میلادی : <b id="mlNum" style="color:var(--acc)"></b></span><span class="arr">▼</span></div><div class="c-body" onclick="event.stopPropagation()"><div class="c-row"><span>حروفی:</span><b id="mlTxt"></b></div><div class="c-row"><span>عددی:</span><b id="mlNum2"></b></div><div class="c-row"><span>سن / فاصله:</span><b id="mlAge"></b></div></div></div>
+  </div></div>
+  <div id="s" class="sec"><div class="bx">
+    <div>اندازه صفحه ماشین‌حساب:</div><div class="rw"><button class="ab" style="flex:1" onclick="chSc(-0.05)">کوچک‌تر (-)</button><button class="ab" style="flex:1" onclick="chSc(0)">عادی (۱۰۰٪)</button><button class="ab" style="flex:1" onclick="chSc(0.05)">بزرگ‌تر (+)</button></div>
+    <div style="margin-top:14px">چیدمان افقی دکمه‌های شماره:</div><div class="rw"><button class="ab" style="flex:1" onclick="setPadDir('ltr')">چپ به راست (7 8 9)</button><button class="ab" style="flex:1" onclick="setPadDir('rtl')">راست به چپ (9 8 7)</button></div>
+    <div style="margin-top:14px">حالت نمایش:</div><div class="rw"><button class="ab" style="flex:1" onclick="sTm('dk')">🌙 شب</button><button class="ab" style="flex:1" onclick="sTm('lt')">☀️ روز</button></div>
+    <div style="margin-top:14px">رنگ دکمه‌ها:</div><div class="sw-grid"><div class="sw" style="background:#f39c12" onclick="sC('--acc','#f39c12','acc')"></div><div class="sw" style="background:#10b981" onclick="sC('--acc','#10b981','acc')"></div><div class="sw" style="background:#3b82f6" onclick="sC('--acc','#3b82f6','acc')"></div></div>
+    <div style="margin-top:14px">تصویر پس‌زمینه:</div><div class="rw"><button class="ab" style="flex:1" onclick="document.getElementById('bgI').click()">انتخاب عکس از گالری</button><button class="ab" style="background:#8b1e1e;color:#fff" onclick="rmImg()">حذف عکس</button></div>
+  </div></div>
+</div>
+<script>
+let x='',d=document.getElementById('d'),h=document.getElementById('h');
+function go(id,el){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));document.getElementById(id).classList.add('on');el.classList.add('on')}
+function nm(v){if(x==='0'&&v!=='.')x='';x+=v;d.innerText=x}
+function op(v){if(!x)return;x+=v;d.innerText=x}
+function cl(){x='';d.innerText='0';h.innerText=''}
+function bk(){x=x.slice(0,-1);d.innerText=x||'0'}
+function sq(){let v=parseFloat(d.innerText);if(v>=0){h.innerText='√'+v;x=String(Math.sqrt(v));d.innerText=x}}
+function eq(){try{if(!x)return;h.innerText=x;x=String(eval(x));d.innerText=x}catch{d.innerText='خطا';x=''}}
+let rt={AFN:1,USD:70.5,EUR:76,SAR:18.8,TRY:2.1,IRR:0.0012},cLang='fa';
+const cNames={fa:{AFN:'افغانی',USD:'دلار آمریکا',EUR:'یورو',SAR:'ریال سعودی',TRY:'لیر ترکیه',IRR:'تومان ایران'},en:{AFN:'AFN (Afghan Afghani)',USD:'USD (US Dollar)',EUR:'EUR (Euro)',SAR:'SAR (Saudi Riyal)',TRY:'TRY (Turkish Lira)',IRR:'IRR (Iranian Toman)'}};
+function tgCurLang(){cLang=cLang==='fa'?'en':'fa';localStorage.setItem('cLang',cLang);renderCurUI()}
+function renderCurUI(){let fV=document.getElementById('fr').value||'USD',tV=document.getElementById('to').value||'AFN',opts='';Object.keys(rt).forEach(k=>{opts+=`<option value="${k}">${cNames[cLang][k]}</option>`});document.getElementById('fr').innerHTML=opts;document.getElementById('to').innerHTML=opts;document.getElementById('fr').value=fV;document.getElementById('to').value=tV;document.getElementById('curTitle').innerText=cLang==='fa'?'تبدیل ارز':'Currency Converter';document.getElementById('rtSub').innerText=cLang==='fa'?'نرخ هر ۱ واحد به افغانی:':'Rate per 1 unit in AFN:';document.getElementById('svCurBtn').innerText=cLang==='fa'?'ذخیره نرخ‌ها':'Save Rates';ldR()}
+function ldR(){let s=localStorage.getItem('rt');if(s)rt=JSON.parse(s);let box=document.getElementById('rtList');box.innerHTML='';['USD','EUR','SAR','TRY','IRR'].forEach(k=>{box.innerHTML+=`<div style="width:47%"><small>${cNames[cLang][k]}</small><input id="r_${k}" type="number" step="any" value="${rt[k]}"></div>`});cv()}
+function svR(){['USD','EUR','SAR','TRY','IRR'].forEach(k=>{rt[k]=+document.getElementById('r_'+k).value||rt[k]});localStorage.setItem('rt',JSON.stringify(rt));cv();alert(cLang==='fa'?'نرخ‌ها ذخیره شد':'Rates saved')}
+function cv(){let a=+document.getElementById('am').value||0,f=document.getElementById('fr').value||'USD',t=document.getElementById('to').value||'AFN',res=(a*rt[f])/rt[t];document.getElementById('st').innerText=res.toLocaleString('en-US',{maximumFractionDigits:2})+' '+(cLang==='fa'?cNames.fa[t]:t)}
+function sw(){let f=document.getElementById('fr'),t=document.getElementById('to'),tmp=f.value;f.value=t.value;t.value=tmp;cv()}
+function ldN(){let n=JSON.parse(localStorage.getItem('nt')||'[]'),l=document.getElementById('nl');l.innerHTML='';n.forEach((t,i)=>{l.innerHTML+=`<div class="ni"><span>${t}</span><button onclick="dlN(${i})" style="background:none;border:none;color:#ef4444;font-weight:bold;cursor:pointer">✕</button></div>`})}
+function adN(){let i=document.getElementById('nt');if(!i.value.trim())return;let n=JSON.parse(localStorage.getItem('nt')||'[]');n.unshift(i.value);localStorage.setItem('nt',JSON.stringify(n));i.value='';ldN()}
+function dlN(i){let n=JSON.parse(localStorage.getItem('nt')||'[]');n.splice(i,1);localStorage.setItem('nt',JSON.stringify(n));ldN()}
+let selDate=new Date();
+const shMonths=['حمل (فروردین)','ثور (اردیبهشت)','جوزا (خرداد)','سرطان (تیر)','اسد (مرداد)','سنبله (شهریور)','میزان (مهر)','عقرب (آبان)','قوس (آذر)','جدی (دی)','دلو (بهمن)','حوت (اسفند)'];
+const qmMonths=['محرم','صفر','ربیع‌الاول','ربیع‌الثانی','جمادی‌الاول','جمادی‌الثانی','رجب','شعبان','رمضان','شوال','ذی‌القعده','ذی‌الحجه'];
+const mlMonths=['ژانویه','فوریه','مارس','آوریل','می','ژوئن','ژوئیه','اوت','سپتامبر','اکتبر','نوامبر','دسامبر'];
+function getParts(date,cal){let f=new Intl.DateTimeFormat('en-u-ca-'+cal,{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(date);return{y:+f.find(p=>p.type==='year').value,m:+f.find(p=>p.type==='month').value,d:+f.find(p=>p.type==='day').value}}
+function initWheels(){let tp=document.getElementById('cType').value,cal=tp==='sh'?'persian':(tp==='qm'?'islamic-umalqura':'gregory'),p=getParts(selDate,cal),mNames=tp==='sh'?shMonths:(tp==='qm'?qmMonths:mlMonths),yStart=tp==='ml'?1950:1330,yEnd=tp==='ml'?2060:1480,wD=document.getElementById('wDay'),wM=document.getElementById('wMon'),wY=document.getElementById('wYer');wD.innerHTML='';for(let i=1;i<=31;i++)wD.innerHTML+=`<option value="${i}" ${i===p.d?'selected':''}>${i}</option>`;wM.innerHTML='';for(let i=1;i<=12;i++)wM.innerHTML+=`<option value="${i}" ${i===p.m?'selected':''}>${mNames[i-1]} - ${i}</option>`;wY.innerHTML='';for(let i=yStart;i<=yEnd;i++)wY.innerHTML+=`<option value="${i}" ${i===p.y?'selected':''}>${i}</option>`;renderCalCards()}
+function onWheelChange(){let tp=document.getElementById('cType').value,cal=tp==='sh'?'persian':(tp==='qm'?'islamic-umalqura':'gregory'),ty=+document.getElementById('wYer').value,tm=+document.getElementById('wMon').value,td=+document.getElementById('wDay').value,approxYear=tp==='sh'?ty+621:(tp==='qm'?Math.round(ty*0.97+622):ty),d=new Date(approxYear,tm-1,td,12,0,0);for(let step=0;step<450;step++){let cur=getParts(d,cal),diff=(ty-cur.y)*365+(tm-cur.m)*30+(td-cur.d);if(diff===0)break;d.setDate(d.getDate()+Math.sign(diff)*Math.max(1,Math.floor(Math.abs(diff)/2)))}selDate=d;renderCalCards()}
+function setToday(){selDate=new Date();initWheels()}
+function calcAge(d){let now=new Date(),diffDays=Math.floor((now-d)/(1000*60*60*24));if(diffDays===0)return 'امروز';let absD=Math.abs(diffDays),y=Math.floor(absD/365),m=Math.floor((absD%365)/30),dy=(absD%365)%30,str=`${y} سال و ${m} ماه و ${dy} روز`;return diffDays>0?str+' گذشته':str+' مانده'}
+function renderCalCards(){let sh=getParts(selDate,'persian'),qm=getParts(selDate,'islamic-umalqura'),ml=getParts(selDate,'gregory'),age=calcAge(selDate);document.getElementById('shNum').innerText=`${sh.y}/${sh.m}/${sh.d}`;document.getElementById('shNum2').innerText=`${sh.y}/${sh.m}/${sh.d}`;document.getElementById('shTxt').innerText=`${sh.d} ${shMonths[sh.m-1]} ${sh.y}`;document.getElementById('shAge').innerText=age;document.getElementById('qmNum').innerText=`${qm.y}/${qm.m}/${qm.d}`;document.getElementById('qmNum2').innerText=`${qm.y}/${qm.m}/${qm.d}`;document.getElementById('qmTxt').innerText=`${qm.d} ${qmMonths[qm.m-1]} ${qm.y}`;document.getElementById('qmAge').innerText=age;document.getElementById('mlNum').innerText=`${ml.y}/${ml.m}/${ml.d}`;document.getElementById('mlNum2').innerText=`${ml.y}/${ml.m}/${ml.d}`;document.getElementById('mlTxt').innerText=`${ml.d} ${mlMonths[ml.m-1]} ${ml.y}`;document.getElementById('mlAge').innerText=age}
+let curSc=1;
+function chSc(v){curSc=v===0?1:Math.min(1.15,Math.max(0.75,+(curSc+v).toFixed(2)));document.documentElement.style.setProperty('--sc',curSc);localStorage.setItem('sc',curSc)}
+function setPadDir(dir){let p=document.getElementById('numPad');if(dir==='rtl')p.classList.add('rtl-pad');else p.classList.remove('rtl-pad');localStorage.setItem('pDir',dir)}
+function sC(v,c,k){document.documentElement.style.setProperty(v,c);localStorage.setItem(k,c)}
+function sTm(m){document.body.className=m==='lt'?'lt':'';localStorage.setItem('tm',m)}
+function sImg(e){let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);document.body.style.backgroundImage=`url('${url}')`;let img=new Image();img.onload=()=>{let c=document.createElement('canvas'),m=800,w=img.width,ht=img.height;if(w>m){ht=Math.round(ht*(m/w));w=m}c.width=w;c.height=ht;c.getContext('2d').drawImage(img,0,0,w,ht);try{localStorage.setItem('bgImg',c.toDataURL('image/jpeg',0.75))}catch(err){}};img.src=url}
+function aImg(){let img=localStorage.getItem('bgImg');if(img)document.body.style.backgroundImage=`url('${img}')`}
+function rmImg(){localStorage.removeItem('bgImg');document.body.style.backgroundImage='none'}
+window.onload=()=>{if(localStorage.getItem('tm')==='lt')sTm('lt');if(localStorage.getItem('acc'))sC('--acc',localStorage.getItem('acc'),'acc');if(localStorage.getItem('sc')){curSc=+localStorage.getItem('sc');chSc(0)}if(localStorage.getItem('pDir'))setPadDir(localStorage.getItem('pDir'));if(localStorage.getItem('cLang'))cLang=localStorage.getItem('cLang');aImg();renderCurUI();ldN();initWheels()};
+</script>
+</body>
+</html>
